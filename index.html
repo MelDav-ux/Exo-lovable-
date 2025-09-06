@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mélèdje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f5f8fc;
+            --primary-color: #2c3e50;
+            --accent-color: #ff6b6b;
+            --header-footer-bg: #e3eaf2;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        .site-header {
+            background-color: var(--header-footer-bg);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .site-header h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .site-header nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .site-header nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* HERO */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #dfe6ed, #f5f8fc);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .hero button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero button:hover {
+            background-color: #e55050;
+        }
+
+        /* PROJECTS */
+        .projects-section {
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .projects-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background-color: #f0f4f8;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background-color: #e55050;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background-color: var(--header-footer-bg);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #555;
+            border-top: 1px solid #ccc;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-icons {
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            margin: 0 0.6rem;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container">
+            <h1>Mélèdje .D Portfolio</h1>
+            <nav>
+                <a href="#projets">Projets</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Mélèdje .D</h1>
+        <p>Développeur visuel & créatif, passionné par l'identité culturelle et les interfaces intuitives.</p>
+        <button onclick="window.location.href='#projets'">Voir mes projets</button>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projets" class="projects-section">
+        <h2>Mes Projets</h2>
+        <div class="cards-container">
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-code"></i></div>
+                <h3>Mini-apps JavaScript</h3>
+                <p>Exercices interactifs avec <code>map</code>, <code>reduce</code>, et <code>sort</code> pour illustrer
+                    des algorithmes visuellement.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-utensils"></i></div>
+                <h3>Portfolio culinaire ivoirien</h3>
+                <p>Menus dynamiques avec Bootstrap et éléments culturels comme l’attiéké, l’aloko et le foutou.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>Site immobilier React</h3>
+                <p>Composants modulaires avec géolocalisation, itinéraires Google Maps et branding ivoirien.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Automatisation Excel</h3>
+                <p>Tableaux intelligents pour calendriers, périodes de paie et comptage personnalisé pour PME locales.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fas fa-palette"></i></div>
+                <h3>Maquettes et infographies</h3>
+                <p>Documentation visuelle avec motifs inspirés du pagne et typographie locale pour une identité forte.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <h2>Contactez-moi</h2>
+        <p>Tu veux collaborer, poser une question ou simplement échanger sur un projet ? Je suis à l’écoute.</p>
+
+        <form class="contact-form">
+            <input type="text" name="name" placeholder="Votre nom" required>
+            <input type="email" name="email" placeholder="Votre email" required>
+            <textarea name="message" rows="5" placeholder="Votre message..." required></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Soft | Créativité & Culture Ivoirienne</p>
+            <p>Conçu avec passion, pagne et précision.</p>
+            <div class="social-icons">
+                <a href="https://github.com/soft" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/soft" target="_blank" aria-label="LinkedIn"><i
+                        class="fab fa-linkedin"></i></a>
+                <a href="mailto:soft@example.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/2250700000000" target="_blank" aria-label="WhatsApp"><i
+                        class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
